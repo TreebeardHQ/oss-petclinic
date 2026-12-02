@@ -6,8 +6,7 @@ setup: |
 ports:
   web: { port: 8080, access: public }
 params: {}
-env:
-  SERVER_PORT: "8080"
+env: {}
 services:
   web:
     run: exec java -jar target/spring-petclinic-*.jar
