@@ -1,0 +1,24 @@
+version: 1
+resources: { vcpus: 2, memory_mib: 4096 }
+setup: |
+  apt-get update -qq
+  apt-get install -y -qq openjdk-17-jdk-headless curl >/dev/null
+ports:
+  web: { port: 8080, access: public }
+params: {}
+env:
+  SERVER_PORT: "8080"
+services:
+  web:
+    run: exec java -jar target/spring-petclinic-*.jar
+    health: { http: 8080, path: / }
+    after_build: true
+lifecycle:
+  build:
+    - name: package
+      run: ./mvnw -B -q -DskipTests package
+      inputs: [pom.xml, src]
+  prepare: []
+environments:
+  default:
+    description: Spring PetClinic with its in-memory H2 sample data (owners, pets, vets). No sign-in.
